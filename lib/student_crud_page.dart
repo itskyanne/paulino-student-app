@@ -36,11 +36,8 @@ class _StudentCrudPageState extends State<StudentCrudPage> {
     });
 
     try {
-      if (FirebaseAuth.instance.currentUser == null) {
-        await FirebaseAuth.instance.signInAnonymously();
-      }
       final user = FirebaseAuth.instance.currentUser;
-      if (user != null) {
+      if (user != null && !user.isAnonymous) {
         final collection = FirebaseFirestore.instance
             .collection('users')
             .doc(user.uid)
@@ -237,16 +234,14 @@ class _StudentCrudPageState extends State<StudentCrudPage> {
                         color: Colors.orange, size: 54),
                     const SizedBox(height: 12),
                     const Text(
-                      'Anonymous Authentication Required',
+                      'Authentication Required',
                       style:
                           TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                     ),
                     const SizedBox(height: 8),
                     const Text(
-                      'Please enable Anonymous Sign-in in your Firebase Console:\n'
-                      '1. Open Firebase Console -> Build -> Authentication\n'
-                      '2. Go to Sign-in method\n'
-                      '3. Enable Anonymous and Save',
+                      'Please sign in with your registered email and password '
+                      'to access your student records.',
                       textAlign: TextAlign.center,
                     ),
                     const SizedBox(height: 16),
